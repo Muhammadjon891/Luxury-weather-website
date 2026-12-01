@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namangan Ob-havo — Real-Time Atmospheric Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+</style>
+</head>
+<body class="box1">
+
+<header class="box3">
+  <div class="box4">
+    <a href="#home" class="box5">
+      <div class="box6"><i class="fa-solid fa-cloud-sun"></i></div>
+      <div class="box7">
+        <span class="box8">Namangan Ob-havo</span>
+        <span class="box9">Atmosphere 2026</span>
+      </div>
+    </a>
+
+    <nav class="box10">
+      <a href="#home" class="box11 box12">Home</a>
+      <a href="#live-weather" class="box11">Live Weather</a>
+      <a href="#forecast" class="box11">Forecast</a>
+      <a href="#maps" class="box11">Maps</a>
+      <a href="#air-quality" class="box11">Air Quality</a>
+      <a href="#about" class="box11">About</a>
+    </nav>
+
+    <div class="box13">
+      <button type="button" class="box14" id="box148" title="Search City">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <div class="box15">
+        <button type="button" class="box16 box17" id="box149">°C</button>
+        <button type="button" class="box16" id="box150">°F</button>
+      </div>
+
+      <button type="button" class="box14" id="box151" title="Toggle Theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+
+      
+    </div>
+
+    <button type="button" class="box19" id="box153" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<div class="box20" id="box154">
+  <a href="#home" class="box22">Home</a>
+  <a href="#live-weather" class="box22">Live Weather</a>
+  <a href="#forecast" class="box22">Forecast</a>
+  <a href="#maps" class="box22">Maps</a>
+  <a href="#air-quality" class="box22">Air Quality</a>
+  <a href="#about" class="box22">About</a>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+    <button type="button" class="box16 box17" id="box155">°C</button>
+    <button type="button" class="box16" id="box156">°F</button>
+    <button type="button" class="box14" id="box157"><i class="fa-solid fa-sun"></i></button>
+    <button type="button" class="box18" id="box158"><i class="fa-solid fa-key"></i> API Key</button>
+  </div>
+</div>
+
+<section id="home" class="box23">
+  <div class="box24" id="box159"></div>
+  <div class="box25"></div>
+  <div class="box26" id="box160"></div>
+
+  <div class="box28">
+    <div>
+      
+      <h1 class="box30">Ob-havoni his eting.</h1>
+      <p class="box31">Namangan va O‘zbekiston bo‘ylab ob-havo ma’lumotlarini real vaqt rejimida kuzating.</p>
+
+      <form class="box32" id="box161">
+        <i class="fa-solid fa-location-dot" style="color:var(--accent-emerald);"></i>
+        <input type="text" class="box33" id="box162" placeholder="Shahar kiriting (masalan: Namangan, Tashkent, Samarkand)...">
+        <button type="submit" class="box34">
+          <span>Qidirish</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="box35">
+        <div class="box36">
+          <div class="box37"><i class="fa-solid fa-clock-rotate-left"></i> So‘nggi qidiruvlar</div>
+          <div class="box38" id="box163"></div>
+        </div>
+        <div class="box36">
+          <div class="box37"><i class="fa-solid fa-star"></i> Sevimli shaharlar</div>
+          <div class="box38" id="box164"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box41">
+      <div class="box42">
+        <div>
+          <h2 class="box43" id="box165">Namangan, Uzbekistan</h2>
+          <p class="box44" id="box166">--</p>
+          <p class="box44" id="box167" style="color:#6ee7b7; font-weight:600; margin-top:2px;">--:--:--</p>
+        </div>
+        <button type="button" class="box45" id="box168" title="Sevimlilarga qo‘shish">
+          <i class="fa-regular fa-star"></i>
+        </button>
+      </div>
+
+      <div class="box47">
+        <div class="box48" id="box169">--°</div>
+        <div class="box49">
+          <div class="box50" id="box170"><i class="fa-solid fa-cloud-rain"></i></div>
+          <div class="box52" id="box171">Ma’lumot kutilmoqda</div>
+          <div class="box53" id="box172">His etiladi: --°</div>
+        </div>
+      </div>
+
+      <div class="box54">
+        <div class="box55">
+          <div class="box56"><i class="fa-solid fa-sunrise" style="color:#fbbf24;"></i> Quyosh chiqishi</div>
+          <div class="box57" id="box173">--:--</div>
+        </div>
+        <div class="box55">
+          <div class="box56"><i class="fa-solid fa-sunset" style="color:#fb923c;"></i> Quyosh botishi</div>
+          <div class="box57" id="box174">--:--</div>
+        </div>
+        <div class="box58">
+          <div class="box56"><span>Kun davomida quyosh traektoriyasi</span></div>
+          <div class="box59">
+            <svg viewBox="0 0 300 54" width="100%" height="54">
+              <path d="M 16 46 A 134 38 0 0 1 284 46" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="4 4"></path>
+              <path id="box175" d="M 16 46 A 134 38 0 0 1 16 46" fill="none" stroke="#10b981" stroke-width="2.5"></path>
+              <circle id="box176" cx="16" cy="46" r="6" fill="#fbbf24" stroke="#0b0f0e" stroke-width="2"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="box60">
+  <div class="box61" id="box177">
+    <div class="box63">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size:1.3rem;"></i>
+      <div>
+        <strong id="box178">Ob-havo ogohlantiruvi</strong>
+        <div id="box179" style="font-size:0.88rem;"></div>
+      </div>
+    </div>
+    <button type="button" class="box64" id="box180">Yopish</button>
+  </div>
+
+  <div class="box61" id="box181">
+    <div class="box63">
+      <i class="fa-solid fa-circle-exclamation" style="font-size:1.3rem;"></i>
+      <div>
+        <strong>API holati</strong>
+        <div id="box182" style="font-size:0.88rem;">OpenWeatherMap API kalitini kiriting yoki qayta urinib ko‘ring.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="box64" id="box183">API kalit sozlash</button>
+      <button type="button" class="box64" id="box184">Qayta urinish</button>
+    </div>
+  </div>
+
+  <div class="box65" id="box185">
+    <div class="box67" style="width:45%;"></div>
+    <div class="box67" style="width:85%;"></div>
+    <div class="box67" style="width:70%;"></div>
+  </div>
+</div>
+
+<section id="live-weather" class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Jonli telemetriya</div>
+        <h2 class="box73">Live Weather Dashboard</h2>
+      </div>
+      <p class="box74">Atmosfera bosimi, shamol yo‘nalishi, namlik, ko‘rinuvchanlik va yog‘ingarchilik ehtimoli real vaqt ko‘rsatkichlari.</p>
+    </div>
+
+    <div class="box75">
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Joriy harorat</span>
+          <div class="box79"><i class="fa-solid fa-temperature-half"></i></div>
+        </div>
+        <div class="box80" id="box186">55°</div>
+        <div class="box81" id="box187">His etiladi: --°</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Ob-havo holati</span>
+          <div class="box79"><i class="fa-solid fa-cloud-sun"></i></div>
+        </div>
+        <div class="box80" id="box188" style="font-size:1.4rem;">80</div>
+        <div class="box81" id="box189">Atmosfera tavsifi</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Nisbiy namlik</span>
+          <div class="box79"><i class="fa-solid fa-droplet"></i></div>
+        </div>
+        <div class="box80" id="box190">65%</div>
+        <div class="box81">Havo namligi darajasi</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Shamol tezligi</span>
+          <div class="box79"><i class="fa-solid fa-wind"></i></div>
+        </div>
+        <div class="box80" id="box191">60 m/s</div>
+        <div class="box81" id="box192">Yo‘nalishi: --</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Atmosfera bosimi</span>
+          <div class="box79"><i class="fa-solid fa-gauge-high"></i></div>
+        </div>
+        <div class="box80" id="box193">78 hPa</div>
+        <div class="box81">Dengiz sathida</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Ko‘rinuvchanlik</span>
+          <div class="box79"><i class="fa-solid fa-eye"></i></div>
+        </div>
+        <div class="box80" id="box194">10 km</div>
+        <div class="box81">Ufq tiniqligi</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">UV indeksi</span>
+          <div class="box79"><i class="fa-solid fa-sun"></i></div>
+        </div>
+        <div class="box80" id="box195">87</div>
+        <div class="box81" id="box196">Ultrabinafsha darajasi</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Bulutlilik</span>
+          <div class="box79"><i class="fa-solid fa-cloud"></i></div>
+        </div>
+        <div class="box80" id="box197">54%</div>
+        <div class="box81">Osmon qoplami</div>
+      </div>
+
+      <div class="box76">
+        <div class="box77">
+          <span class="box78">Yomg‘ir ehtimoli</span>
+          <div class="box79"><i class="fa-solid fa-umbrella"></i></div>
+        </div>
+        <div class="box80" id="box198">98%</div>
+        <div class="box81">Yog‘in ehtimoli</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="forecast" class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Soatlik prognoz</div>
+        <h2 class="box73">Hourly Forecast (24 Soat)</h2>
+      </div>
+      <p class="box74">Kelgusi 24 soat davomida harorat o‘zgarishi, yog‘ingarchilik ehtimoli va shamol tezligi.</p>
+    </div>
+
+    <div class="box82" id="box199"></div>
+
+    <div class="box71" style="margin-top:64px;">
+      <div>
+        <div class="box72">Haftalik bashorat</div>
+        <h2 class="box73">7-Day Weather Forecast</h2>
+      </div>
+      <p class="box74">Kunlik maksimal va minimal haroratlar, yog‘in ehtimoli va shamol ko‘rsatkichlari.</p>
+    </div>
+
+    <div class="box89" id="box200"></div>
+  </div>
+</section>
+
+<section id="maps" class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Geografik qatlamlar</div>
+        <h2 class="box73">Interactive Weather Map</h2>
+      </div>
+      <p class="box74">O‘zbekiston hududi va Namangan nuqtasi bo‘yicha harorat, yog‘in, bulut va shamol qatlamlari.</p>
+    </div>
+
+    <div class="box100">
+      <div class="box101">
+        <div class="box102">
+          <button type="button" class="box103 box104" data-layer="temp"><i class="fa-solid fa-temperature-high"></i> Temperature</button>
+          <button type="button" class="box103" data-layer="precipitation"><i class="fa-solid fa-cloud-showers-heavy"></i> Rain</button>
+          <button type="button" class="box103" data-layer="clouds"><i class="fa-solid fa-cloud"></i> Cloud</button>
+          <button type="button" class="box103" data-layer="wind"><i class="fa-solid fa-wind"></i> Wind</button>
+        </div>
+
+        <div class="box105">
+          <button type="button" class="box106" id="box201" title="Namangan markaziga qaytish"><i class="fa-solid fa-crosshairs"></i></button>
+          <button type="button" class="box106" id="box202" title="Yaqinlashtirish">+</button>
+          <button type="button" class="box106" id="box203" title="Uzoqlashtirish">−</button>
+        </div>
+      </div>
+
+      <div id="box204" class="box107"></div>
+
+      <div class="box108">
+        <div id="box205">Faol qatlam: Temperature • Namangan markazi faol</div>
+        <div class="box109">
+          <span id="box206">-10°C</span>
+          <div class="box110" id="box207"></div>
+          <span id="box208">+40°C</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="air-quality" class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Ekologik monitoring</div>
+        <h2 class="box73">Air Quality Index</h2>
+      </div>
+      <p class="box74">Havo sifati indeksi, mayda zarrachalar (PM2.5, PM10), ozon (O₃) va azot dioksidi (NO₂) ko‘rsatkichlari.</p>
+    </div>
+
+    <div class="box111">
+      <div class="box112">
+        <div>
+          <div class="box78">Umumiy AQI ko‘rsatkichi</div>
+          <div class="box113">
+            <span class="box114" id="box209">--</span>
+            <span class="box115" id="box210">Kutilmoqda</span>
+          </div>
+          <div class="box116">
+            <div class="box117" id="box211"></div>
+          </div>
+        </div>
+        <p class="box81" id="box212" style="font-size:0.94rem;">API ma’lumoti yuklangach havo sifati bo‘yicha tavsiyalar shu yerda ko‘rinadi.</p>
+      </div>
+
+      <div class="box118">
+        <div class="box119">
+          <div class="box78">PM2.5 Zarrachalar</div>
+          <div class="box80" id="box213" style="margin-top:10px;">16 µg/m³</div>
+          <div class="box81">Nozik dispers zarrachalar</div>
+        </div>
+
+        <div class="box119">
+          <div class="box78">PM10 Zarrachalar</div>
+          <div class="box80" id="box214" style="margin-top:10px;">75 µg/m³</div>
+          <div class="box81">Katta dispers zarrachalar</div>
+        </div>
+
+        <div class="box119">
+          <div class="box78">Ozone (O₃)</div>
+          <div class="box80" id="box215" style="margin-top:10px;">78 µg/m³</div>
+          <div class="box81">Yer sathi ozoni</div>
+        </div>
+
+        <div class="box119">
+          <div class="box78">Nitrogen Dioxide (NO₂)</div>
+          <div class="box80" id="box216" style="margin-top:10px;">82 µg/m³</div>
+          <div class="box81">Azot dioksidi konsentratsiyasi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Analitika va dinamika</div>
+        <h2 class="box73">Weather Analytics</h2>
+      </div>
+      <p class="box74">Haftalik harorat o‘zgarishi, yog‘ingarchilik statistikasi, shamol tezligi va namlik diagrammalari.</p>
+    </div>
+
+    <div class="box120">
+      <div class="box121">
+        <button type="button" class="box122 box123" data-chart="temp">Weekly Temperature</button>
+        <button type="button" class="box122" data-chart="rain">Rainfall Statistics</button>
+        <button type="button" class="box122" data-chart="wind">Wind Speed</button>
+        <button type="button" class="box122" data-chart="humidity">Humidity</button>
+      </div>
+         <div class="ob-havolar">
+       
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">29°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">23°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+<!-- From Uiverse.io by zanina-yassine --> 
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">10°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+    
+  </div>
+  
+</div>
+<!-- From Uiverse.io by zanina-yassine --> 
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">19°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+
+         </div>
+         <div class="a2">
+          <!-- From Uiverse.io by zanina-yassine --> 
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">22°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+<!-- From Uiverse.io by zanina-yassine --> 
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">25°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+<!-- From Uiverse.io by zanina-yassine --> 
+<div class="card">
+  <div class="container">
+    <div class="cloud front">
+      <span class="left-front"></span>
+      <span class="right-front"></span>
+    </div>
+    <span class="sun sunshine"></span>
+    <span class="sun"></span>
+    <div class="cloud back">
+      <span class="left-back"></span>
+      <span class="right-back"></span>
+    </div>
+  </div>
+
+  <div class="card-header">
+    <span>Messadine, Susah<br>Tunisia</span>
+    <span>March 13</span>
+  </div>
+
+  <span class="temp">26°</span>
+
+  <div class="temp-scale">
+    <span>Celcius</span>
+  </div>
+</div>
+         </div>
+      <div class="box124">
+        <canvas id="box217"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box69 box70">
+  <div class="box60">
+    <div class="box71">
+      <div>
+        <div class="box72">Tahririyat tavsiyalari</div>
+        <h2 class="box73">Ob-havo maslahatlari</h2>
+      </div>
+      <p class="box74">Kundalik odatlar, fasl almashinuvi, yog‘ingarchilik, yozgi issiq, qishki tayyorgarlik va ochiq havodagi mashg‘ulotlar bo‘yicha qo‘llanma.</p>
+    </div>
+
+    <div class="box125">
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=900&q=80" alt="Daily weather tip" class="box127">
+        <div class="box128">
+          <span class="box129">Kundalik tavsiya</span>
+          <h3 class="box130">Ertalabki harorat farqiga mos kiyining</h3>
+          <p class="box131">Vodiy iqlimida tonggi salqinlik va kunduzgi isish o‘rtasidagi tafovut sezilarli bo‘ladi. Qatlamli kiyim tanlash kun davomida qulaylik yaratadi.</p>
+        </div>
+      </article>
+
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Seasonal guide" class="box127">
+        <div class="box128">
+          <span class="box129">Mavsumiy yo‘riqnoma</span>
+          <h3 class="box130">Mavsum almashinuvi va salomatlik</h3>
+          <p class="box131">Namlik va bosim o‘zgarishlari davrida yetarli miqdorda suv ichish, uyqu rejimini saqlash va havo namligini me’yorda ushlash muhimdir.</p>
+        </div>
+      </article>
+
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?auto=format&fit=crop&w=900&q=80" alt="Rainy day" class="box127">
+        <div class="box128">
+          <span class="box129">Yomg‘irli kunlar</span>
+          <h3 class="box130">Yog‘ingarchilikda xavfsiz harakat</h3>
+          <p class="box131">Nam asfalt va qisqargan ko‘rinuvchanlik sharoitida yo‘lda masofani kattalashtiring, suv o‘tkazmaydigan poyabzal va soyabon tayyorlang.</p>
+        </div>
+      </article>
+
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Summer heat" class="box127">
+        <div class="box128">
+          <span class="box129">Yozgi issiq</span>
+          <h3 class="box130">Yozgi quyosh va issiqdan himoya</h3>
+          <p class="box131">Kunduzgi eng yuqori harorat soatlarida soyada bo‘ling, bosh kiyim va quyoshdan himoya vositalaridan foydalaning.</p>
+        </div>
+      </article>
+
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80" alt="Winter preparation" class="box127">
+        <div class="box128">
+          <span class="box129">Qishki tayyorgarlik</span>
+          <h3 class="box130">Qish sovug‘iga puxta hozirlik</h3>
+          <p class="box131">Issiqlik izolyatsiyasini tekshiring, avtomobil shinalari va akkumulyatorini past haroratlarga moslang hamda issiq kiyimlarni tayyorlab qo‘ying.</p>
+        </div>
+      </article>
+
+      <article class="box126">
+        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=80" alt="Outdoor activity" class="box127">
+        <div class="box128">
+          <span class="box129">Ochiq havo</span>
+          <h3 class="box130">Sayr va sport uchun eng maqbul vaqt</h3>
+          <p class="box131">Shamol tezligi past va havo sifati yuqori bo‘lgan soatlarda bog‘larda sayr qilish va ochiq havoda jismoniy mashqlar bajarish tavsiya etiladi.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer id="about" class="box132">
+  <div class="box60">
+    <div class="box133">
+      <div>
+        <a href="#home" class="box5" style="margin-bottom:14px;">
+          <div class="box6"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+          <div class="box7">
+            <span class="box8">Namangan Ob-havo</span>
+            <span class="box9">Atmosphere 2026</span>
+          </div>
+        </a>
+        <p class="box81" style="max-width:340px;">Namangan va butun O‘zbekiston bo‘ylab aniq meteorologik kuzatuv, interaktiv xarita qatlamlari va ekologik tahlillar platformasi.</p>
+        <div class="box137">
+          <a href="#home" class="box138"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#home" class="box138"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#home" class="box138"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#home" class="box138"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="box134">Bo‘limlar</h4>
+        <ul class="box135">
+          <li><a href="#home" class="box136">Home</a></li>
+          <li><a href="#live-weather" class="box136">Live Weather</a></li>
+          <li><a href="#forecast" class="box136">Forecast</a></li>
+          <li><a href="#maps" class="box136">Maps</a></li>
+          <li><a href="#air-quality" class="box136">Air Quality</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="box134">Xizmatlar</h4>
+        <ul class="box135">
+          <li><a href="#live-weather" class="box136">Real-time Telemetry</a></li>
+          <li><a href="#forecast" class="box136">24h & 7-Day Outlook</a></li>
+          <li><a href="#maps" class="box136">Radar & Wind Layers</a></li>
+          <li><a href="#air-quality" class="box136">AQI & Pollutants</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="box134">Aloqa</h4>
+        <ul class="box135">
+          <li class="box136"><i class="fa-solid fa-location-dot" style="color:var(--accent-emerald); margin-right:8px;"></i>Namangan shahri, O‘zbekiston</li>
+          <li class="box136"><i class="fa-solid fa-envelope" style="color:var(--accent-emerald); margin-right:8px;"></i>info@namanganobhavo.uz</li>
+          <li class="box136"><i class="fa-solid fa-phone" style="color:var(--accent-emerald); margin-right:8px;"></i>+998 69 200 26 26</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box139">
+      <span>© 2026 Namangan Ob-havo. Barcha huquqlar himoyalangan.</span>
+      <span>OpenWeatherMap • Leaflet • Chart.js</span>
+    </div>
+  </div>
+</footer>
+
+<div class="box140" id="box218">
+  <div class="box142">
+    <div class="box143">
+      <h3 style="font-family:var(--font-serif); font-size:1.6rem;">OpenWeatherMap API Key</h3>
+      <button type="button" class="box14" id="box219"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="box81">Haqiqiy ob-havo, prognoz va havo sifati ma’lumotlarini olish uchun OpenWeatherMap API kalitingizni kiriting.</p>
+    <input type="text" id="box220" class="box144" placeholder="API kalitni shu yerga joylashtiring...">
+    <div class="box145">
+      <button type="button" class="box146" id="box221">Tozalash</button>
+      <button type="button" class="box147" id="box222">Saqlash va yuklash</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
